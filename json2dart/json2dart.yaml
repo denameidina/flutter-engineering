@@ -68,6 +68,7 @@ json2dart:
     - &base_url BASE_URL
 
   remote:
+    # Auth
     .login: &login
       base_url: *base_url
       path: /api/v1/auth/login
@@ -82,6 +83,25 @@ json2dart:
       body: json2dart/json/auth/body/register_body.json
       response: json2dart/json/auth/response/register_response.json
       cache_strategy: just_async
+
+    # Profile
+    .profile: &profile
+      base_url: *base_url
+      path: /api/v1/auth/me
+      method: get
+      body: json2dart/json/profile/body/profile_body.json
+      response: json2dart/json/profile/response/profile_response.json
+      cache_strategy: async_or_cache
+      dir_extra: lib/core/extras/profile
+    .update_profile: &update_profile
+      base_url: *base_url
+      path: /api/v1/auth/me
+      method: put
+      body: json2dart/json/profile/body/update_profile_body.json
+      response: json2dart/json/profile/response/update_profile_response.json
+      cache_strategy: just_async
+
+    # Companies
     .list_company: &list_company
       base_url: *base_url
       path: /api/v1/companies
@@ -89,6 +109,53 @@ json2dart:
       body: json2dart/json/companies/body/list_company_body.json
       response: json2dart/json/companies/response/list_company_response.json
       cache_strategy: async_or_cache
+    .detail_company: &detail_company
+      base_url: *base_url
+      path: /api/v1/companies/:id
+      method: get
+      body: json2dart/json/companies/body/detail_company_body.json
+      response: json2dart/json/companies/response/detail_company_response.json
+      cache_strategy: async_or_cache
+
+    # Attendance
+    .attendance_check_in: &attendance_check_in
+      base_url: *base_url
+      path: /api/v1/attendance/check-in
+      method: post
+      body: json2dart/json/attendance/body/check_in_body.json
+      response: json2dart/json/attendance/response/check_in_response.json
+      cache_strategy: just_async
+    .attendance_check_out: &attendance_check_out
+      base_url: *base_url
+      path: /api/v1/attendance/check-out
+      method: post
+      body: json2dart/json/attendance/body/check_out_body.json
+      response: json2dart/json/attendance/response/check_out_response.json
+      cache_strategy: just_async
+    .attendance_today: &attendance_today
+      base_url: *base_url
+      path: /api/v1/attendance/today
+      method: get
+      body: json2dart/json/attendance/body/today_body.json
+      response: json2dart/json/attendance/response/today_response.json
+      cache_strategy: async_or_cache
+    .attendance_history: &attendance_history
+      base_url: *base_url
+      path: /api/v1/attendance/history
+      method: get
+      body: json2dart/json/attendance/body/history_body.json
+      response: json2dart/json/attendance/response/history_response.json
+      cache_strategy: async_or_cache
+
+    # Utility
+    .upload_file: &upload_file
+      base_url: *base_url
+      path: /api/v1/utils/upload
+      method: multipart
+      body: json2dart/json/utils/body/upload_file_body.json
+      response: json2dart/json/utils/response/upload_file_response.json
+      cache_strategy: just_async
+
 
 auth: # feature
   login: # page 
@@ -96,3 +163,14 @@ auth: # feature
   register:
     list_company: *list_company
     register: *register
+home:
+  home:
+    profile: *profile
+    attendance_today: *attendance_today
+attendance:
+  verify_attendance:
+    detail_company: *detail_company
+    attendance_today: *attendance_today
+    upload_file: *upload_file
+    attendance_check_in: *attendance_check_in
+    attendance_check_out: *attendance_check_out

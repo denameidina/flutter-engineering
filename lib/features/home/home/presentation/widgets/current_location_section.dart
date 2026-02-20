@@ -12,6 +12,8 @@ class CurrentLocationSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final address = context.select((HomeCubit cubit) => cubit.state.address);
+
     return Container(
       padding: EdgeInsets.all(ConstantSizes.s16),
       decoration: BoxDecoration(
@@ -32,7 +34,11 @@ class CurrentLocationSection extends StatelessWidget {
                   'LOKASI SAAT INI',
                   color: context.color.grey,
                 ),
-                AtomText.bodySmall('Manonjaya, Kab.Tasikmalaya'),
+                AtomText.bodySmall(
+                  address ?? 'Mencari lokasi...',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ],
             ),
           ),

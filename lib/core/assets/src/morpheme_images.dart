@@ -4,5 +4,6 @@ abstract class MorphemeImages {
 
   static const String splash = '$_assets/splash.png';
   static const String logoDark = '$_assets/logo_dark.png';
+  static const String placeholderSelfie = '$_assets/placeholder_selfie.png';
   static const String logoLight = '$_assets/logo_light.png';
 }

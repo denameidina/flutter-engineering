@@ -1,0 +1,11 @@
+{
+    "data": {
+        "check_out_time": "string",
+        "id": 0
+    },
+    "meta": {
+        "code": 0,
+        "message": "string",
+        "status": "string"
+    }
+}

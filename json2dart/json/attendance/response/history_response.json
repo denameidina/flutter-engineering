@@ -1,0 +1,15 @@
+{
+    "data": [
+        {
+            "check_in_time": "string",
+            "check_out_time": "string",
+            "date": "2026-02-13",
+            "status": "string"
+        }
+    ],
+    "meta": {
+        "code": 0,
+        "message": "string",
+        "status": "string"
+    }
+}

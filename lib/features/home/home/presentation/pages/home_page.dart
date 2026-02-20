@@ -22,16 +22,19 @@ class _HomePageState extends State<HomePage>
   Widget buildWidget(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(ConstantSizes.defaultPadding),
-          child: Column(
-            spacing: ConstantSizes.s32,
-            children: [
-              HeaderSection(),
-              LiveTimeSection(),
-              CurrentLocationSection(),
-              AttendanceSection(),
-            ],
+        child: RefreshIndicator(
+          onRefresh: () async => context.read<HomeCubit>().onRefresh(),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(ConstantSizes.defaultPadding),
+            child: Column(
+              spacing: ConstantSizes.s32,
+              children: [
+                HeaderSection(),
+                LiveTimeSection(),
+                CurrentLocationSection(),
+                AttendanceSection(),
+              ],
+            ),
           ),
         ),
       ),
