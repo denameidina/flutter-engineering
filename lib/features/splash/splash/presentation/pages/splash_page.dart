@@ -37,7 +37,11 @@ class _SplashPageState extends State<SplashPage>
                   ),
                 ],
               ),
-              child: AtomImage.asset(MorphemeImages.splash),
+              child: AtomImage.asset(
+                Theme.of(context).brightness == Brightness.dark
+                    ? MorphemeImages.splash
+                    : MorphemeImages.splashLight,
+              ),
             ),
             const AtomSpacing.vertical24(),
             AtomText.heading1(context.s.nafanesiaWork),

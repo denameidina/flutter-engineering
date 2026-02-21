@@ -47,7 +47,11 @@ class SelfieCardSection extends StatelessWidget {
                 image: DecorationImage(
                   image: selfieUrl.isNotNullOrEmpty
                       ? MorphemeCachedNetworkImageProvider(selfieUrl ?? '')
-                      : AssetImage(MorphemeImages.placeholderSelfie),
+                      : AssetImage(
+                          Theme.of(context).brightness == Brightness.dark
+                              ? MorphemeImages.placeholderSelfie
+                              : MorphemeImages.placeholderSelfieLight,
+                        ),
                   fit: selfieUrl.isNotNullOrEmpty
                       ? BoxFit.contain
                       : BoxFit.cover,

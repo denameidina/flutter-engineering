@@ -3,6 +3,7 @@ import 'package:morpheme_base/morpheme_base.dart';
 import 'package:morpheme_cached_network_image/morpheme_cached_network_image.dart';
 import 'package:morpheme_flutter_lite/core/components/components.dart';
 import 'package:morpheme_flutter_lite/core/constants/constant_sizes.dart';
+import 'package:morpheme_flutter_lite/core/extensions/localization_extension.dart';
 import 'package:morpheme_flutter_lite/core/extensions/string_extensions.dart';
 import 'package:morpheme_flutter_lite/core/global_cubit/global_cubit.dart';
 import 'package:morpheme_flutter_lite/core/themes/morpheme_colors/morpheme_colors.dart';
@@ -28,7 +29,7 @@ class HeaderSection extends StatelessWidget {
               spacing: ConstantSizes.s2,
               children: [
                 AtomText.bodyMedium(
-                  'Selamat Datang',
+                  context.s.selamatDatang,
                   color: context.color.grey,
                 ),
                 AtomText.heading2(profile?.data?.fullName ?? ''),
