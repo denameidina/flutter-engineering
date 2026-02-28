@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:morpheme_flutter_lite/core/components/atoms/atom_badge.dart';
 import 'package:morpheme_flutter_lite/core/components/atoms/atom_text.dart';
-import 'package:morpheme_flutter_lite/core/themes/morpheme_colors/src/morpheme_color.dart';
 import 'package:morpheme_flutter_lite/core/themes/morpheme_themes/src/morpheme_theme_light.dart';
 
 void main() {
