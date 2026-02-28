@@ -61,7 +61,7 @@ json2dart:
   response_format_date_time: yyyy-MM-dd HH:mm
   api: true
   endpoint: true
-  unit-test: false
+  unit-test: true
   replace: false
 
   environment_url:
@@ -82,6 +82,13 @@ json2dart:
       method: post
       body: json2dart/json/auth/body/register_body.json
       response: json2dart/json/auth/response/register_response.json
+      cache_strategy: just_async
+    .refresh_token: &refresh_token
+      base_url: *base_url
+      path: /api/v1/auth/refresh
+      method: post
+      body: json2dart/json/auth/body/refresh_token_body.json
+      response: json2dart/json/auth/response/refresh_token_response.json
       cache_strategy: just_async
 
     # Profile
@@ -174,3 +181,9 @@ attendance:
     upload_file: *upload_file
     attendance_check_in: *attendance_check_in
     attendance_check_out: *attendance_check_out
+history:
+  history:
+    attendance_history: *attendance_history
+profile:
+  profile:
+    profile: *profile

@@ -1,0 +1,15 @@
+{
+  "@@locale": "id",
+  "accurateGps": "Gps Akurat",
+  "checkInNow": "Check In Sekarang",
+  "checkOutNow": "Check Out Sekarang",
+  "distanceFromOffice": "Jarak dari titik pusat kantor",
+  "ensureFaceVisible": "Pastikan wajah terlihat jelas tanpa masker",
+  "locationAndPhotoSaved": "Data lokasi dan foto anda akan disimpan aman untuk keperluan validasi absensi perusahaan",
+  "mandatory": "Wajib",
+  "refresh": "Refresh",
+  "selfieProof": "Bukti Foto Selfie",
+  "tapToTakePhoto": "Ketuk untuk ambil foto",
+  "verifyAttendance": "Verifikasi Kehadiran",
+  "withinRadius": "DALAM RADIUS"
+}

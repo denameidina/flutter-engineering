@@ -3,6 +3,11 @@ import 'package:equatable/equatable.dart';
 class UploadFileEntity extends Equatable {
   const UploadFileEntity({this.meta, this.data});
 
+  factory UploadFileEntity.dummy() => UploadFileEntity(
+    meta: MetaUploadFile.dummy(),
+    data: DataUploadFile.dummy(),
+  );
+
   final MetaUploadFile? meta;
   final DataUploadFile? data;
 
@@ -16,6 +21,9 @@ class UploadFileEntity extends Equatable {
 
 class MetaUploadFile extends Equatable {
   const MetaUploadFile({this.code, this.status, this.message});
+
+  factory MetaUploadFile.dummy() =>
+      MetaUploadFile(code: 200, status: 'success', message: 'File uploaded');
 
   final int? code;
   final String? status;
@@ -35,6 +43,10 @@ class MetaUploadFile extends Equatable {
 
 class DataUploadFile extends Equatable {
   const DataUploadFile({this.url});
+
+  factory DataUploadFile.dummy() => DataUploadFile(
+    url: 'http://localhost:8080/uploads/attendance_2_1771550079.png',
+  );
 
   final String? url;
 

@@ -5,6 +5,7 @@ import 'package:morpheme_flutter_lite/core/constants/constant_sizes.dart';
 import 'package:morpheme_flutter_lite/core/global_variable.dart';
 import 'package:flutter/material.dart';
 import 'package:morpheme_flutter_lite/core/themes/morpheme_colors/morpheme_colors.dart';
+import 'package:morpheme_flutter_lite/core/extensions/localization_extension.dart';
 import 'package:morpheme_flutter_lite/features/attendance/verify_attendance/presentation/widgets/button_section.dart';
 import 'package:morpheme_flutter_lite/features/attendance/verify_attendance/presentation/widgets/map_section.dart';
 import 'package:morpheme_flutter_lite/features/attendance/verify_attendance/presentation/widgets/radius_section.dart';
@@ -37,7 +38,7 @@ class _VerifyAttendancePageState extends State<VerifyAttendancePage>
                   expandedHeight: 350.0,
                   pinned: true,
                   backgroundColor: context.color.background,
-                  title: const Text('Verifikasi Kehadiran'),
+                  title: Text(context.s.verifyAttendance),
                   flexibleSpace: FlexibleSpaceBar(
                     collapseMode: CollapseMode.parallax,
                     background: MapSection(),
@@ -55,7 +56,7 @@ class _VerifyAttendancePageState extends State<VerifyAttendancePage>
                         const RadiusSection(),
                         const SelfieCardSection(),
                         AtomText.bodySmall(
-                          'Data lokasi dan foto anda akan disimpan aman untuk keperluan validasi absensi perusahaan',
+                          context.s.locationAndPhotoSaved,
                           textAlign: TextAlign.center,
                           color: context.color.grey,
                         ),

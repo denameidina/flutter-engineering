@@ -3,6 +3,11 @@ import 'package:equatable/equatable.dart';
 class ListCompanyEntity extends Equatable {
   const ListCompanyEntity({this.data, this.meta});
 
+  factory ListCompanyEntity.dummy() => ListCompanyEntity(
+    data: [DataListCompany.dummy()],
+    meta: MetaListCompany.dummy(),
+  );
+
   final List<DataListCompany>? data;
   final MetaListCompany? meta;
 
@@ -27,6 +32,16 @@ class DataListCompany extends Equatable {
     this.name,
     this.updatedAt,
   });
+
+  factory DataListCompany.dummy() => DataListCompany(
+    createdAt: 'string',
+    id: 0,
+    latitude: 0.0,
+    longitude: 0.0,
+    maxRadius: 0,
+    name: 'string',
+    updatedAt: 'string',
+  );
 
   final String? createdAt;
   final int? id;
@@ -70,6 +85,9 @@ class DataListCompany extends Equatable {
 
 class MetaListCompany extends Equatable {
   const MetaListCompany({this.code, this.message, this.status});
+
+  factory MetaListCompany.dummy() =>
+      MetaListCompany(code: 0, message: 'string', status: 'string');
 
   final int? code;
   final String? message;

@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "accurateGps": "Accurate GPS",
+  "checkInNow": "Check In Now",
+  "checkOutNow": "Check Out Now",
+  "distanceFromOffice": "Distance from office center",
+  "ensureFaceVisible": "Make sure your face is clearly visible without a mask",
+  "locationAndPhotoSaved": "Your location and photo data will be stored securely for company attendance validation purposes",
+  "mandatory": "Mandatory",
+  "refresh": "Refresh",
+  "selfieProof": "Selfie Proof",
+  "tapToTakePhoto": "Tap to take a photo",
+  "verifyAttendance": "Verify Attendance",
+  "withinRadius": "WITHIN RADIUS"
+}

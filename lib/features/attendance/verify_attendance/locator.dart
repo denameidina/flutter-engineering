@@ -10,6 +10,7 @@ import 'domain/usecases/attendance_today_use_case.dart';
 import 'presentation/bloc/attendance_today/attendance_today_bloc.dart';
 import 'data/datasources/verify_attendance_remote_data_source.dart';
 import 'data/repositories/verify_attendance_repository_impl.dart';
+
 import 'domain/repositories/verify_attendance_repository.dart';
 import 'domain/usecases/detail_company_use_case.dart';
 import 'presentation/bloc/detail_company/detail_company_bloc.dart';
@@ -35,6 +36,9 @@ void setupLocatorVerifyAttendance() {
     ..registerLazySingleton<VerifyAttendanceRepository>(
       () => VerifyAttendanceRepositoryImpl(remoteDataSource: locator()),
     )
+    // ..registerLazySingleton<VerifyAttendanceRepository>(
+    //   () => VerifyAttendanceMockRepositoryImpl(),
+    // )
     // *Datasource
     ..registerLazySingleton<VerifyAttendanceRemoteDataSource>(
       () => VerifyAttendanceRemoteDataSourceImpl(http: locator()),

@@ -5,6 +5,7 @@ import 'package:morpheme_flutter_lite/core/constants/constant_sizes.dart';
 import 'package:morpheme_flutter_lite/core/global_variable.dart';
 import 'package:flutter/material.dart';
 import 'package:morpheme_flutter_lite/core/themes/morpheme_colors/src/morpheme_color.dart';
+import 'package:morpheme_flutter_lite/core/extensions/localization_extension.dart';
 import 'package:morpheme_flutter_lite/features/auth/component/header_section.dart';
 import 'package:morpheme_flutter_lite/features/auth/login/presentation/bloc/login/login_bloc.dart';
 
@@ -39,22 +40,23 @@ class _LoginPageState extends State<LoginPage>
                 mainAxisAlignment: .center,
                 children: [
                   HeaderSection(
-                    title: 'Welcome Back',
-                    subtitle:
-                        'Sign in to access your dashboard and continue tracking your attendance efficiently',
+                    title: context.s.welcomeBack,
+                    subtitle: context.s.signInSubtitle,
                   ),
                   AtomSpacing.vertical40(),
                   MoleculeTextField(
                     key: emailKey,
-                    title: 'Email Addressed',
+                    title: context.s.emailAddress,
                     keyboardType: .emailAddress,
                     textInputAction: .next,
-                    decoration: InputDecoration(hintText: 'Enter your email'),
+                    decoration: InputDecoration(
+                      hintText: context.s.enterYourEmail,
+                    ),
                     validator: (context, value) {
                       if (value.isEmpty) {
-                        return ValidatorValue.error('Email is required');
+                        return ValidatorValue.error(context.s.emailIsRequired);
                       } else if (!value.isEmail) {
-                        return ValidatorValue.error('Email is invalid');
+                        return ValidatorValue.error(context.s.emailIsInvalid);
                       }
                       return null;
                     },
@@ -63,15 +65,19 @@ class _LoginPageState extends State<LoginPage>
                   MoleculeTextField(
                     key: passwordKey,
                     isPassword: true,
-                    title: 'Password',
+                    title: context.s.password,
                     textInputAction: .done,
-                    decoration: InputDecoration(hintText: '••••••••••••'),
+                    decoration: InputDecoration(
+                      hintText: context.s.passwordHint,
+                    ),
                     validator: (context, value) {
                       if (value.isEmpty) {
-                        return ValidatorValue.error('Password is required');
+                        return ValidatorValue.error(
+                          context.s.passwordIsRequired,
+                        );
                       } else if (value.length < 6) {
                         return ValidatorValue.error(
-                          'Password must be at least 6 characters',
+                          context.s.passwordMinLength,
                         );
                       }
                       return null;
@@ -84,7 +90,7 @@ class _LoginPageState extends State<LoginPage>
 
                       return AtomButton.elevated(
                         isLoading: loginState.isLoading,
-                        text: 'Login',
+                        text: context.s.login,
                         onPressed: () =>
                             context.read<LoginCubit>().onLoginPressed(context),
                       );
@@ -97,14 +103,14 @@ class _LoginPageState extends State<LoginPage>
                         context.read<LoginCubit>().onRegisterPressed(context),
                     textRich: [
                       TextSpan(
-                        text: 'Don\'t have an account? ',
+                        text: context.s.dontHaveAnAccount,
                         style: TextStyle(
                           fontWeight: FontWeight.normal,
                           color: context.color.white,
                         ),
                       ),
                       TextSpan(
-                        text: 'Register',
+                        text: context.s.register,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: context.color.primary,

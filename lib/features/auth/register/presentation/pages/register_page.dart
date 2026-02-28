@@ -5,6 +5,7 @@ import 'package:morpheme_flutter_lite/core/constants/constant_sizes.dart';
 import 'package:morpheme_flutter_lite/core/global_variable.dart';
 import 'package:flutter/material.dart';
 import 'package:morpheme_flutter_lite/core/themes/morpheme_colors/src/morpheme_color.dart';
+import 'package:morpheme_flutter_lite/core/extensions/localization_extension.dart';
 import 'package:morpheme_flutter_lite/features/auth/component/header_section.dart';
 import 'package:morpheme_flutter_lite/features/auth/register/domain/entities/list_company_entity.dart';
 import 'package:morpheme_flutter_lite/features/auth/register/presentation/bloc/list_company/list_company_bloc.dart';
@@ -41,7 +42,7 @@ class _RegisterPageState extends State<RegisterPage>
     final companyKey = context.select((RegisterCubit bloc) => bloc.companyKey);
 
     return Scaffold(
-      appBar: AppBar(title: Text('Register')),
+      appBar: AppBar(title: Text(context.s.register)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.all(ConstantSizes.defaultPadding),
@@ -49,18 +50,20 @@ class _RegisterPageState extends State<RegisterPage>
             crossAxisAlignment: .start,
             children: [
               HeaderSection(
-                title: 'Create Account',
-                subtitle: 'Please fill in the details below to register',
+                title: context.s.createAccount,
+                subtitle: context.s.registerSubtitle,
               ),
               AtomSpacing.vertical24(),
               MoleculeTextField(
                 key: fullNameKey,
-                title: 'Full Name',
+                title: context.s.fullName,
                 textInputAction: .next,
-                decoration: InputDecoration(hintText: 'Enter your full name'),
+                decoration: InputDecoration(
+                  hintText: context.s.enterYourFullName,
+                ),
                 validator: (context, value) {
                   if (value.isEmpty) {
-                    return ValidatorValue.error('Full name is required');
+                    return ValidatorValue.error(context.s.fullNameIsRequired);
                   }
                   return null;
                 },
@@ -68,15 +71,15 @@ class _RegisterPageState extends State<RegisterPage>
               AtomSpacing.vertical16(),
               MoleculeTextField(
                 key: emailKey,
-                title: 'Email Addressed',
+                title: context.s.emailAddress,
                 keyboardType: .emailAddress,
                 textInputAction: .next,
-                decoration: InputDecoration(hintText: 'Enter your email'),
+                decoration: InputDecoration(hintText: context.s.enterYourEmail),
                 validator: (context, value) {
                   if (value.isEmpty) {
-                    return ValidatorValue.error('Email is required');
+                    return ValidatorValue.error(context.s.emailIsRequired);
                   } else if (!value.isEmail) {
-                    return ValidatorValue.error('Email is invalid');
+                    return ValidatorValue.error(context.s.emailIsInvalid);
                   }
                   return null;
                 },
@@ -96,13 +99,15 @@ class _RegisterPageState extends State<RegisterPage>
                     enabled: listCompanyState.isLoading,
                     child: MoleculeDropdown<DataListCompany>(
                       key: companyKey,
-                      title: 'Company',
+                      title: context.s.company,
                       decoration: InputDecoration(
-                        hintText: 'Select your company',
+                        hintText: context.s.selectYourCompany,
                       ),
                       validator: (context, value) {
                         if (value == null) {
-                          return ValidatorValue.error('Company is required');
+                          return ValidatorValue.error(
+                            context.s.companyIsRequired,
+                          );
                         }
                         return null;
                       },
@@ -121,13 +126,13 @@ class _RegisterPageState extends State<RegisterPage>
               AtomSpacing.vertical16(),
               MoleculeTextField(
                 key: nipKey,
-                title: 'NIP',
+                title: context.s.nip,
                 keyboardType: .number,
                 textInputAction: .next,
-                decoration: InputDecoration(hintText: 'Enter your NIP'),
+                decoration: InputDecoration(hintText: context.s.enterYourNip),
                 validator: (context, value) {
                   if (value.isEmpty) {
-                    return ValidatorValue.error('NIP is required');
+                    return ValidatorValue.error(context.s.nipIsRequired);
                   }
                   return null;
                 },
@@ -135,12 +140,14 @@ class _RegisterPageState extends State<RegisterPage>
               AtomSpacing.vertical16(),
               MoleculeTextField(
                 key: divisionKey,
-                title: 'Division',
+                title: context.s.division,
                 textInputAction: .next,
-                decoration: InputDecoration(hintText: 'Enter your Division'),
+                decoration: InputDecoration(
+                  hintText: context.s.enterYourDivision,
+                ),
                 validator: (context, value) {
                   if (value.isEmpty) {
-                    return ValidatorValue.error('Division is required');
+                    return ValidatorValue.error(context.s.divisionIsRequired);
                   }
                   return null;
                 },
@@ -148,16 +155,16 @@ class _RegisterPageState extends State<RegisterPage>
               AtomSpacing.vertical16(),
               MoleculeTextField(
                 key: passwordKey,
-                title: 'Password',
+                title: context.s.password,
                 textInputAction: .done,
-                decoration: InputDecoration(hintText: 'Enter your password'),
+                decoration: InputDecoration(
+                  hintText: context.s.enterYourPassword,
+                ),
                 validator: (context, value) {
                   if (value.isEmpty) {
-                    return ValidatorValue.error('Password is required');
+                    return ValidatorValue.error(context.s.passwordIsRequired);
                   } else if (value.length < 6) {
-                    return ValidatorValue.error(
-                      'Password must be at least 6 characters',
-                    );
+                    return ValidatorValue.error(context.s.passwordMinLength);
                   }
                   return null;
                 },
@@ -169,7 +176,7 @@ class _RegisterPageState extends State<RegisterPage>
 
                   return AtomButton.elevated(
                     isLoading: registerState.isLoading,
-                    text: 'Register',
+                    text: context.s.register,
                     onPressed: () => context
                         .read<RegisterCubit>()
                         .onRegisterPressed(context),
@@ -180,14 +187,14 @@ class _RegisterPageState extends State<RegisterPage>
               AtomButton.text(
                 textRich: [
                   TextSpan(
-                    text: 'Already have an account? ',
+                    text: context.s.alreadyHaveAnAccount,
                     style: TextStyle(
                       color: context.color.white,
                       fontWeight: FontWeight.normal,
                     ),
                   ),
                   TextSpan(
-                    text: 'Login',
+                    text: context.s.login,
                     style: TextStyle(
                       color: context.color.primary,
                       fontWeight: FontWeight.bold,

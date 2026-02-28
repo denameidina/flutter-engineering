@@ -3,6 +3,11 @@ import 'package:equatable/equatable.dart';
 class DetailCompanyEntity extends Equatable {
   const DetailCompanyEntity({this.meta, this.data});
 
+  factory DetailCompanyEntity.dummy() => DetailCompanyEntity(
+    meta: MetaDetailCompany.dummy(),
+    data: DataDetailCompany.dummy(),
+  );
+
   final MetaDetailCompany? meta;
   final DataDetailCompany? data;
 
@@ -22,6 +27,12 @@ class DetailCompanyEntity extends Equatable {
 
 class MetaDetailCompany extends Equatable {
   const MetaDetailCompany({this.code, this.status, this.message});
+
+  factory MetaDetailCompany.dummy() => MetaDetailCompany(
+    code: 200,
+    status: 'success',
+    message: 'Company details retrieved',
+  );
 
   final int? code;
   final String? status;
@@ -49,6 +60,16 @@ class DataDetailCompany extends Equatable {
     this.createdAt,
     this.updatedAt,
   });
+
+  factory DataDetailCompany.dummy() => DataDetailCompany(
+    id: 1,
+    name: 'Nafanesia Academy',
+    latitude: -7.35432497,
+    longitude: 108.28736418,
+    maxRadius: 50,
+    createdAt: DateTime.now(),
+    updatedAt: DateTime.now(),
+  );
 
   final int? id;
   final String? name;

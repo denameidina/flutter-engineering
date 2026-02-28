@@ -1,0 +1,22 @@
+{
+  "absent": "ALPHA",
+  "allStatus": "Semua Status",
+  "apply": "Terapkan",
+  "attendanceList": "Daftar Kehadiran",
+  "checkOut": "Check-out",
+  "clockIn": "JAM MASUK",
+  "clockOut": "JAM PULANG",
+  "history": "Riwayat Absensi",
+  "late": "TERLAMBAT",
+  "loadingData": "Memuat data...",
+  "loadingOldData": "Memuat data lama...",
+  "noHistory": "Tidak ada riwayat",
+  "notCheckedIn": "Belum Check-in",
+  "onTime": "Tepat Waktu",
+  "period": "PERIODE",
+  "present": "HADIR",
+  "resetFilter": "Reset Filter",
+  "selectMonth": "Pilih Bulan",
+  "selectPeriod": "Pilih Periode",
+  "selectStatus": "Pilih Status"
+}

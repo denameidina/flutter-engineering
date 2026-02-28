@@ -4,6 +4,7 @@ import 'package:morpheme_flutter_lite/core/components/atoms/atoms.dart';
 import 'package:morpheme_flutter_lite/core/constants/constant_radius.dart';
 import 'package:morpheme_flutter_lite/core/constants/constant_sizes.dart';
 import 'package:morpheme_flutter_lite/core/extensions/string_extensions.dart';
+import 'package:morpheme_flutter_lite/core/extensions/localization_extension.dart';
 import 'package:morpheme_flutter_lite/core/themes/morpheme_colors/src/morpheme_color.dart';
 import 'package:morpheme_flutter_lite/features/home/home/presentation/bloc/attendance_today/attendance_today_bloc.dart';
 import 'package:morpheme_flutter_lite/features/home/home/presentation/cubit/home_cubit.dart';
@@ -20,14 +21,14 @@ class AttendanceSection extends StatelessWidget {
       (HomeCubit bloc) => bloc.state.attendanceToday,
     );
 
-    String statusAttendance = 'Belum Absen';
-    String textButton = 'Check In Sekarang';
+    String statusAttendance = context.s.notExpected;
+    String textButton = context.s.checkInNow;
     if (attendanceToday?.isCheckOut ?? false) {
-      statusAttendance = 'SUDAH CHECK-OUT';
-      textButton = 'Anda Sudah Check Out';
+      statusAttendance = context.s.alreadyCheckedOut;
+      textButton = context.s.youHaveCheckedOut;
     } else if (attendanceToday?.isCheckIn ?? false) {
-      statusAttendance = 'SUDAH CHECK-IN';
-      textButton = 'Check Out Sekarang';
+      statusAttendance = context.s.alreadyCheckedIn;
+      textButton = context.s.checkOutNow;
     }
 
     return Skeletonizer(
@@ -45,7 +46,7 @@ class AttendanceSection extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: .spaceBetween,
                 children: [
-                  AtomText.bodyMediumBold('Status Absensi'),
+                  AtomText.bodyMediumBold(context.s.attendanceStatus),
                   AtomBadge.primary(text: statusAttendance),
                 ],
               ),
@@ -62,25 +63,25 @@ class AttendanceSection extends StatelessWidget {
                       children: [
                         Expanded(
                           child: _StatusAttendance(
-                            title: 'JAM MASUK',
+                            title: context.s.clockInTime,
                             time:
                                 attendanceToday?.checkInTime.toLocalTime() ??
                                 '--:--',
                             status:
                                 attendanceToday?.checkInStatus.nullIfBlank ??
-                                'Belum Absen',
+                                context.s.notExpected,
                           ),
                         ),
                         VerticalDivider(color: context.color.border, width: 1),
                         Expanded(
                           child: _StatusAttendance(
-                            title: 'JAM PULANG',
+                            title: context.s.clockOutTime,
                             time:
                                 attendanceToday?.checkOutTime.toLocalTime() ??
                                 '--:--',
                             status:
                                 attendanceToday?.checkOutStatus.nullIfBlank ??
-                                'Belum Absen',
+                                context.s.notExpected,
                           ),
                         ),
                       ],
@@ -93,7 +94,7 @@ class AttendanceSection extends StatelessWidget {
                         context.read<HomeCubit>().onAttendancePressed(context),
                   ),
                   AtomText.bodySmall(
-                    'Pastikan Anda berada di area kantor sebelum melakukan absensi',
+                    context.s.ensureInOfficeArea,
                     textAlign: .center,
                   ),
                 ],

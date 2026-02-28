@@ -4,6 +4,7 @@ import 'package:morpheme_flutter_lite/core/components/components.dart';
 import 'package:morpheme_flutter_lite/core/constants/constant_radius.dart';
 import 'package:morpheme_flutter_lite/core/constants/constant_sizes.dart';
 import 'package:morpheme_flutter_lite/core/themes/morpheme_colors/src/morpheme_color.dart';
+import 'package:morpheme_flutter_lite/core/extensions/localization_extension.dart';
 import 'package:morpheme_flutter_lite/features/attendance/verify_attendance/presentation/bloc/detail_company/detail_company_bloc.dart';
 import 'package:morpheme_flutter_lite/features/attendance/verify_attendance/presentation/cubit/verify_attendance_cubit.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -51,7 +52,7 @@ class RadiusSection extends StatelessWidget {
                           ),
                           AtomSpacing.horizontal8(),
                           AtomText.bodySmallBold(
-                            'DALAM RADIUS',
+                            context.s.withinRadius,
                             color: context.color.primary,
                           ),
                         ],
@@ -60,7 +61,7 @@ class RadiusSection extends StatelessWidget {
                       AtomText.bodyLargeSemiBold('$radiusInMeter meter'),
                       AtomSpacing.vertical4(),
                       AtomText.bodySmall(
-                        'Jarak dari titik pusat kantor',
+                        context.s.distanceFromOffice,
                         color: context.color.grey,
                       ),
                     ],
@@ -81,7 +82,7 @@ class RadiusSection extends StatelessWidget {
                       ),
                     ),
                     AtomSpacing.vertical4(),
-                    AtomText.bodySmall('Refresh'),
+                    AtomText.bodySmall(context.s.refresh),
                   ],
                 ),
               ],
@@ -101,7 +102,10 @@ class RadiusSection extends StatelessWidget {
                   ),
                 ),
                 AtomSpacing.horizontal16(),
-                AtomText.bodySmall('Gps Akurat', color: context.color.primary),
+                AtomText.bodySmall(
+                  context.s.accurateGps,
+                  color: context.color.primary,
+                ),
               ],
             ),
           ],

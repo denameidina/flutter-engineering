@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:go_router/go_router.dart';
 import 'package:morpheme_flutter_lite/core/endpoints/morpheme_endpoints.dart';
 import 'package:morpheme_flutter_lite/core/environment.dart';
 import 'package:morpheme_flutter_lite/core/global_variable.dart';
@@ -26,6 +27,13 @@ void setupLocatorCore() {
       showLog: false,
       morphemeInspector: kIsWeb ? null : locator(),
       headers: {'content-type': 'application/json'},
+      middlewareResponseOption: MiddlewareResponseOption(
+        condition: (request, response) async => response.statusCode == 401,
+        onResponse: (response) async {
+          await FlutterSecureStorageHelper.removeToken();
+          locator<GoRouter>().go('/login');
+        },
+      ),
       authTokenOption: AuthTokenOption(
         typeHeader: 'Authorization',
         prefixHeader: 'Bearer',
@@ -36,6 +44,9 @@ void setupLocatorCore() {
         onAuthTokenResponse: (response) async {
           final map = jsonDecode(response.body);
           await FlutterSecureStorageHelper.saveToken(map['data']['token']);
+          await FlutterSecureStorageHelper.saveRefreshToken(
+            map['data']['refresh_token'],
+          );
         },
         // clearCondition: (request, response) async =>
         //     request.url == MorphemeEndpoints.logout,
@@ -46,24 +57,27 @@ void setupLocatorCore() {
           RegExp('/company'),
         ],
       ),
-      // refreshTokenOption: RefreshTokenOption(
-      //   method: RefreshTokenMethod.post,
-      //   url: MorphemeEndpoints.refreshToken,
-      //   condition: (request, response) =>
-      //       request.url != MorphemeEndpoints.login && response.statusCode == 401,
-      //   getBody: () async {
-      //     final refreshToken =
-      //         await FlutterSecureStorageHelper.getRefreshToken();
+      refreshTokenOption: RefreshTokenOption(
+        getHeaders: () async => {'content-type': 'application/json'},
+        method: RefreshTokenMethod.post,
+        url: Uri.parse(
+          '${const String.fromEnvironment('BASE_URL')}/api/v1/auth/refresh',
+        ),
+        condition: (request, response) async => response.statusCode == 401,
+        getBody: () async {
+          final refreshToken =
+              await FlutterSecureStorageHelper.getRefreshToken();
 
-      //     return {
-      //       'refresh_token': refreshToken ?? '',
-      //     };
-      //   },
-      //   onResponse: (response) async {
-      //     final map = jsonDecode(response.body);
-      //     await FlutterSecureStorageHelper.saveRefreshToken(map['token']);
-      //   },
-      // ),
+          return {'refresh_token': refreshToken ?? ''};
+        },
+        onResponse: (response) async {
+          final map = jsonDecode(response.body);
+          await FlutterSecureStorageHelper.saveToken(map['data']['token']);
+          await FlutterSecureStorageHelper.saveRefreshToken(
+            map['data']['refresh_token'],
+          );
+        },
+      ),
     ),
   );
 }

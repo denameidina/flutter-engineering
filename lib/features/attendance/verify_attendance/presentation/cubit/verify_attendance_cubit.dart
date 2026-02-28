@@ -62,7 +62,6 @@ class VerifyAttendanceCubit extends MorphemeCubit<VerifyAttendanceStateCubit> {
     BlocProvider<AttendanceTodayBloc>.value(value: attendanceTodayBloc),
     BlocProvider<DetailCompanyBloc>.value(value: detailCompanyBloc),
   ];
-
   @override
   List<BlocListener> blocListeners(BuildContext context) => [
     BlocListener<AttendanceCheckOutBloc, AttendanceCheckOutState>(
@@ -81,7 +80,6 @@ class VerifyAttendanceCubit extends MorphemeCubit<VerifyAttendanceStateCubit> {
       listener: listenerDetailCompanyBloc,
     ),
   ];
-
   @override
   void dispose() {
     detailCompanyBloc.close();

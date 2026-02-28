@@ -2,6 +2,7 @@ import 'package:morpheme_flutter_lite/core/global_variable.dart';
 
 import 'data/datasources/login_remote_data_source.dart';
 import 'data/repositories/login_repository_impl.dart';
+
 import 'domain/repositories/login_repository.dart';
 import 'domain/usecases/login_use_case.dart';
 import 'presentation/bloc/login/login_bloc.dart';
@@ -19,6 +20,9 @@ void setupLocatorLogin() {
     ..registerLazySingleton<LoginRepository>(
       () => LoginRepositoryImpl(remoteDataSource: locator()),
     )
+    // ..registerLazySingleton<LoginRepository>(
+    //   () => LoginMockRepositoryImpl(),
+    // )
     // *Datasource
     ..registerLazySingleton<LoginRemoteDataSource>(
       () => LoginRemoteDataSourceImpl(http: locator()),

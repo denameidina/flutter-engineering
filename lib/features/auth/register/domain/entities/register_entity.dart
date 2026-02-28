@@ -3,6 +3,9 @@ import 'package:equatable/equatable.dart';
 class RegisterEntity extends Equatable {
   const RegisterEntity({this.data, this.meta});
 
+  factory RegisterEntity.dummy() =>
+      RegisterEntity(data: DataRegister.dummy(), meta: MetaRegister.dummy());
+
   final DataRegister? data;
   final MetaRegister? meta;
 
@@ -16,6 +19,9 @@ class RegisterEntity extends Equatable {
 
 class DataRegister extends Equatable {
   const DataRegister({this.token, this.user});
+
+  factory DataRegister.dummy() =>
+      DataRegister(token: 'string', user: UserRegister.dummy());
 
   final String? token;
   final UserRegister? user;
@@ -41,6 +47,19 @@ class UserRegister extends Equatable {
     this.role,
     this.updatedAt,
   });
+
+  factory UserRegister.dummy() => UserRegister(
+    avatarUrl: 'string',
+    companyId: 0,
+    createdAt: 'string',
+    division: 'string',
+    email: 'string',
+    fullName: 'string',
+    id: 0,
+    nip: 'string',
+    role: 'string',
+    updatedAt: 'string',
+  );
 
   final String? avatarUrl;
   final int? companyId;
@@ -96,6 +115,9 @@ class UserRegister extends Equatable {
 
 class MetaRegister extends Equatable {
   const MetaRegister({this.code, this.message, this.status});
+
+  factory MetaRegister.dummy() =>
+      MetaRegister(code: 0, message: 'string', status: 'string');
 
   final int? code;
   final String? message;

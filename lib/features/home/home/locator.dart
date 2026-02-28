@@ -4,6 +4,7 @@ import 'domain/usecases/attendance_today_use_case.dart';
 import 'presentation/bloc/attendance_today/attendance_today_bloc.dart';
 import 'data/datasources/home_remote_data_source.dart';
 import 'data/repositories/home_repository_impl.dart';
+
 import 'domain/repositories/home_repository.dart';
 import 'domain/usecases/profile_use_case.dart';
 import 'presentation/bloc/profile/profile_bloc.dart';
@@ -23,6 +24,9 @@ void setupLocatorHome() {
     ..registerLazySingleton<HomeRepository>(
       () => HomeRepositoryImpl(remoteDataSource: locator()),
     )
+    // ..registerLazySingleton<HomeRepository>(
+    //   () => HomeMockRepositoryImpl(),
+    // )
     // *Datasource
     ..registerLazySingleton<HomeRemoteDataSource>(
       () => HomeRemoteDataSourceImpl(http: locator()),

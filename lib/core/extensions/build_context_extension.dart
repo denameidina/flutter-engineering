@@ -107,7 +107,7 @@ extension SnackBarExtension on BuildContext {
       builder: (context) => Container(
         padding: const EdgeInsets.all(ConstantSizes.s16),
         decoration: BoxDecoration(
-          color: context.color.white,
+          color: context.color.background,
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(ConstantSizes.s24),
           ),

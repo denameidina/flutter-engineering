@@ -3,6 +3,9 @@ import 'package:equatable/equatable.dart';
 class ProfileEntity extends Equatable {
   const ProfileEntity({this.data, this.meta});
 
+  factory ProfileEntity.dummy() =>
+      ProfileEntity(data: DataProfile.dummy(), meta: MetaProfile.dummy());
+
   final DataProfile? data;
   final MetaProfile? meta;
 
@@ -27,6 +30,19 @@ class DataProfile extends Equatable {
     this.role,
     this.updatedAt,
   });
+
+  factory DataProfile.dummy() => DataProfile(
+    avatarUrl: 'string',
+    companyId: 0,
+    createdAt: 'string',
+    division: 'string',
+    email: 'string',
+    fullName: 'string',
+    id: 0,
+    nip: 'string',
+    role: 'string',
+    updatedAt: 'string',
+  );
 
   final String? avatarUrl;
   final int? companyId;
@@ -82,6 +98,9 @@ class DataProfile extends Equatable {
 
 class MetaProfile extends Equatable {
   const MetaProfile({this.code, this.message, this.status});
+
+  factory MetaProfile.dummy() =>
+      MetaProfile(code: 0, message: 'string', status: 'string');
 
   final int? code;
   final String? message;

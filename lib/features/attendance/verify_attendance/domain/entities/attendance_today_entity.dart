@@ -3,6 +3,11 @@ import 'package:equatable/equatable.dart';
 class AttendanceTodayEntity extends Equatable {
   const AttendanceTodayEntity({this.data, this.meta});
 
+  factory AttendanceTodayEntity.dummy() => AttendanceTodayEntity(
+    data: DataAttendanceToday.dummy(),
+    meta: MetaAttendanceToday.dummy(),
+  );
+
   final DataAttendanceToday? data;
   final MetaAttendanceToday? meta;
 
@@ -29,6 +34,15 @@ class DataAttendanceToday extends Equatable {
     this.isCheckIn,
     this.isCheckOut,
   });
+
+  factory DataAttendanceToday.dummy() => DataAttendanceToday(
+    checkInStatus: 'string',
+    checkInTime: 'string',
+    checkOutStatus: 'string',
+    checkOutTime: 'string',
+    isCheckIn: true,
+    isCheckOut: true,
+  );
 
   final String? checkInStatus;
   final String? checkInTime;
@@ -68,6 +82,9 @@ class DataAttendanceToday extends Equatable {
 
 class MetaAttendanceToday extends Equatable {
   const MetaAttendanceToday({this.code, this.message, this.status});
+
+  factory MetaAttendanceToday.dummy() =>
+      MetaAttendanceToday(code: 0, message: 'string', status: 'string');
 
   final int? code;
   final String? message;

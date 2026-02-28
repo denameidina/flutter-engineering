@@ -1,5 +1,6 @@
 import 'package:morpheme_flutter_lite/core/extras/profile/profile_extra.dart';
 import 'package:morpheme_flutter_lite/core/global_cubit/global_cubit.dart';
+import 'package:morpheme_flutter_lite/core/utils/flutter_secure_storage_helper.dart';
 import 'package:morpheme_flutter_lite/features/home/home/data/models/body/profile_body.dart';
 import 'package:morpheme_flutter_lite/features/home/home/mapper.dart';
 import 'package:morpheme_flutter_lite/features/home/home/presentation/bloc/profile/profile_bloc.dart';
@@ -44,7 +45,6 @@ class HomeCubit extends MorphemeCubit<HomeStateCubit> {
     BlocProvider<AttendanceTodayBloc>.value(value: attendanceTodayBloc),
     BlocProvider<ProfileBloc>.value(value: profileBloc),
   ];
-
   @override
   List<BlocListener> blocListeners(BuildContext context) => [
     BlocListener<AttendanceTodayBloc, AttendanceTodayState>(
@@ -52,7 +52,6 @@ class HomeCubit extends MorphemeCubit<HomeStateCubit> {
     ),
     BlocListener<ProfileBloc, ProfileState>(listener: listenerProfileBloc),
   ];
-
   @override
   void dispose() {
     profileBloc.close();
@@ -62,6 +61,8 @@ class HomeCubit extends MorphemeCubit<HomeStateCubit> {
   }
 
   void onRefresh() {
+    FlutterSecureStorageHelper.removeToken();
+
     getCurrentLocation();
     fetchProfile();
     fetchAttendanceToday();

@@ -1,0 +1,16 @@
+{
+  "@@locale": "id",
+  "alreadyCheckedIn": "SUDAH CHECK-IN",
+  "alreadyCheckedOut": "SUDAH CHECK-OUT",
+  "attendanceStatus": "Status Absensi",
+  "checkInNow": "Check In Sekarang",
+  "checkOutNow": "Check Out Sekarang",
+  "clockInTime": "JAM MASUK",
+  "clockOutTime": "JAM PULANG",
+  "currentLocation": "LOKASI SAAT INI",
+  "ensureInOfficeArea": "Pastikan Anda berada di area kantor sebelum melakukan absensi",
+  "findingLocation": "Mencari lokasi...",
+  "liveTime": "LIVE TIME",
+  "notExpected": "Belum Absen",
+  "youHaveCheckedOut": "Anda Sudah Check Out"
+}

@@ -3,6 +3,9 @@ import 'package:equatable/equatable.dart';
 class LoginEntity extends Equatable {
   const LoginEntity({this.data, this.meta});
 
+  factory LoginEntity.dummy() =>
+      LoginEntity(data: DataLogin.dummy(), meta: MetaLogin.dummy());
+
   final DataLogin? data;
   final MetaLogin? meta;
 
@@ -16,6 +19,9 @@ class LoginEntity extends Equatable {
 
 class DataLogin extends Equatable {
   const DataLogin({this.token, this.user});
+
+  factory DataLogin.dummy() =>
+      DataLogin(token: 'string', user: UserLogin.dummy());
 
   final String? token;
   final UserLogin? user;
@@ -41,6 +47,19 @@ class UserLogin extends Equatable {
     this.role,
     this.updatedAt,
   });
+
+  factory UserLogin.dummy() => UserLogin(
+    avatarUrl: 'string',
+    companyId: 0,
+    createdAt: 'string',
+    division: 'string',
+    email: 'string',
+    fullName: 'string',
+    id: 0,
+    nip: 'string',
+    role: 'string',
+    updatedAt: 'string',
+  );
 
   final String? avatarUrl;
   final int? companyId;
@@ -96,6 +115,9 @@ class UserLogin extends Equatable {
 
 class MetaLogin extends Equatable {
   const MetaLogin({this.code, this.message, this.status});
+
+  factory MetaLogin.dummy() =>
+      MetaLogin(code: 0, message: 'string', status: 'string');
 
   final int? code;
   final String? message;

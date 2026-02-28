@@ -6,6 +6,8 @@ import 'package:morpheme_flutter_lite/features/auth/locator.dart';
 import 'package:morpheme_flutter_lite/features/main/locator.dart';
 import 'package:morpheme_flutter_lite/features/home/locator.dart';
 import 'package:morpheme_flutter_lite/features/attendance/locator.dart';
+import 'package:morpheme_flutter_lite/features/history/locator.dart';
+import 'package:morpheme_flutter_lite/features/profile/locator.dart';
 
 void setupLocator() {
   locator.registerLazySingleton(() => Routes.router);
@@ -15,4 +17,6 @@ void setupLocator() {
   setupLocatorFeatureMain();
   setupLocatorFeatureHome();
   setupLocatorFeatureAttendance();
+  setupLocatorFeatureHistory();
+  setupLocatorFeatureProfile();
 }

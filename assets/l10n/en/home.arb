@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "alreadyCheckedIn": "ALREADY CHECKED IN",
+  "alreadyCheckedOut": "ALREADY CHECKED OUT",
+  "attendanceStatus": "Attendance Status",
+  "checkInNow": "Check In Now",
+  "checkOutNow": "Check Out Now",
+  "clockInTime": "CLOCK IN TIME",
+  "clockOutTime": "CLOCK OUT TIME",
+  "currentLocation": "CURRENT LOCATION",
+  "ensureInOfficeArea": "Make sure you are in the office area before clocking in/out",
+  "findingLocation": "Finding location...",
+  "liveTime": "LIVE TIME",
+  "notExpected": "Not Clocked In",
+  "youHaveCheckedOut": "You Have Checked Out"
+}

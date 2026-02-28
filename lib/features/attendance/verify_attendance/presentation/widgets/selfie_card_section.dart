@@ -6,6 +6,7 @@ import 'package:morpheme_flutter_lite/core/assets/assets.dart';
 import 'package:morpheme_flutter_lite/core/components/atoms/atoms.dart';
 import 'package:morpheme_flutter_lite/core/constants/constant_sizes.dart';
 import 'package:morpheme_flutter_lite/core/themes/morpheme_colors/src/morpheme_color.dart';
+import 'package:morpheme_flutter_lite/core/extensions/localization_extension.dart';
 import 'package:morpheme_flutter_lite/features/attendance/verify_attendance/presentation/bloc/upload_file/upload_file_bloc.dart';
 import 'package:morpheme_flutter_lite/features/attendance/verify_attendance/presentation/cubit/verify_attendance_cubit.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -29,8 +30,10 @@ class SelfieCardSection extends StatelessWidget {
             children: [
               Icon(Icons.face, color: context.color.white),
               AtomSpacing.horizontal16(),
-              Expanded(child: AtomText.bodyLargeSemiBold('Bukti Foto Selfie')),
-              AtomBadge.grey(text: 'Wajib'),
+              Expanded(
+                child: AtomText.bodyLargeSemiBold(context.s.selfieProof),
+              ),
+              AtomBadge.grey(text: context.s.mandatory),
             ],
           ),
           AtomSpacing.vertical16(),
@@ -72,12 +75,12 @@ class SelfieCardSection extends StatelessWidget {
                     ),
                     AtomSpacing.vertical16(),
                     AtomText.bodyMediumBold(
-                      'Ketuk untuk ambil foto',
+                      context.s.tapToTakePhoto,
                       color: context.color.white,
                     ),
                     AtomSpacing.vertical4(),
                     AtomText.bodySmall(
-                      'Pastikan wajah terlihat jelas tanpa masker',
+                      context.s.ensureFaceVisible,
                       color: context.color.grey,
                     ),
                   ],

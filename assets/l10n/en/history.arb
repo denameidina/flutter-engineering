@@ -1,0 +1,22 @@
+{
+  "absent": "ABSENT",
+  "allStatus": "All Status",
+  "apply": "Apply",
+  "attendanceList": "Attendance List",
+  "checkOut": "Check-out",
+  "clockIn": "CLOCK IN",
+  "clockOut": "CLOCK OUT",
+  "history": "History",
+  "late": "LATE",
+  "loadingData": "Loading data...",
+  "loadingOldData": "Loading old data...",
+  "noHistory": "No history available",
+  "notCheckedIn": "Not Checked-in",
+  "onTime": "On Time",
+  "period": "PERIOD",
+  "present": "PRESENT",
+  "resetFilter": "Reset Filter",
+  "selectMonth": "Select Month",
+  "selectPeriod": "Select Period",
+  "selectStatus": "Select Status"
+}
